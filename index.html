@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>NoteSnap — Catatan Cepat</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ffffff"/>
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div class="title">NoteSnap</div>
+      <div class="actions">
+        <button id="savePng" class="btn">Save PNG</button>
+        <button id="saveJpg" class="btn">Save JPG</button>
+        <button id="clearBtn" class="btn ghost">Clear</button>
+      </div>
+    </header>
+
+    <section class="editor-area">
+      <div id="editor" class="editor" contenteditable="true" aria-label="Tulis catatan Anda di sini">
+        Tulis catatan singkatmu di sini...
+      </div>
+    </section>
+
+    <footer class="footer">
+      <label class="font-size-label">Ukuran teks
+        <input id="fontSize" type="range" min="20" max="72" value="36">
+      </label>
+      <label class="font-family-label">Font
+        <select id="fontFamily">
+          <option value="Inter, system-ui, -apple-system, 'Segoe UI', Roboto">Inter (default)</option>
+          <option value="'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto">Poppins</option>
+          <option value="'Merriweather', serif">Merriweather (serif)</option>
+        </select>
+      </label>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(()=>{});
+    }
+  </script>
+</body>
+</html>
